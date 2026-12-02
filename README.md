@@ -1,104 +1,159 @@
-# ☁️ Cloud-Based Personal Finance and Expense Management System
+# Cloud-Based Personal Finance and Expense Management System
 
-## 📌 Project Overview
+A secure, scalable, cloud-based application for managing personal finances, tracking income and expenses, setting monthly budgets, and analyzing spending patterns.
 
-The **Cloud-Based Personal Finance and Expense Management System** is a cloud-hosted application designed to help users efficiently track their income, expenses, budgets, and spending patterns.
+## 1. Project Overview
 
-The system aims to provide a secure, responsive, and scalable platform for managing personal finances. It is deployed using Amazon Web Services (AWS) cloud infrastructure, with Docker containerization and auto-scaling capabilities to handle varying workloads.
+The **Cloud-Based Personal Finance and Expense Management System** is designed to provide users with a centralized platform to manage their financial activities.
 
-## 🎯 Objectives
+The application enables users to record income and expenses, organize transactions into categories, establish monthly budgets, monitor spending, and generate financial reports.
 
-- Track income and expenses digitally.
-- Organize transactions into categories.
-- Set monthly budgets and identify overspending.
-- View financial summaries and spending patterns.
-- Deploy a scalable and reliable application on AWS.
+The system follows a cloud-native architecture using AWS services, Docker containerization, and scalable infrastructure to support reliability, security, and performance.
+
+## 2. Project Objectives
+
+- Digitize personal income and expense management.
+- Organize financial transactions into categories.
+- Create and monitor monthly budgets.
+- Identify overspending through budget alerts.
+- Provide financial summaries and spending analytics.
+- Generate monthly financial reports.
+- Deploy a secure, scalable application using AWS.
 - Monitor application performance and resource utilization.
 
-## ✨ Key Features
+## 3. Key Features
 
 - **User Authentication:** Secure registration and login.
 - **Income Management:** Record and manage income transactions.
-- **Expense Tracking:** Record daily expenses.
-- **Categorization:** Organize transactions into different categories.
-- **Budget Management:** Set monthly budgets and flag overspending.
-- **Financial Summaries:** View monthly totals and category-wise spending.
-- **Cloud Scalability:** Scale application instances based on demand.
-- **Monitoring:** Monitor traffic, CPU usage, logs, and system performance.
+- **Expense Tracking:** Record and monitor daily expenses.
+- **Transaction Categories:** Organize transactions by category.
+- **Budget Management:** Create monthly budgets and track spending limits.
+- **Overspending Alerts:** Identify when expenses exceed budget limits.
+- **Financial Dashboard:** View income, expenses, savings, and spending patterns.
+- **Reports:** Generate monthly financial summaries and PDF reports.
+- **Cloud Scalability:** Support changing workloads through AWS infrastructure.
+- **Monitoring:** Track application health, logs, and resource utilization.
 
-## 🏗️ Cloud Architecture
+## 4. Technology Stack
 
-The application is deployed using Amazon Web Services (AWS).
+| Component | Technology |
+|---|---|
+| Frontend | React.js |
+| Backend | Python Flask REST API |
+| Database | PostgreSQL |
+| ORM | SQLAlchemy |
+| Authentication | JWT |
+| Password Security | Werkzeug Password Hashing |
+| Data Visualization | Chart.js |
+| Containerization | Docker |
+| Cloud Platform | Amazon Web Services (AWS) |
+| Infrastructure as Code | Terraform |
+| CI/CD | GitHub Actions |
+| Monitoring | Amazon CloudWatch |
+| Version Control | Git and GitHub |
 
-- **Amazon EC2:** Hosts the Dockerized application.
-- **EC2 Auto Scaling:** Automatically adds or removes instances based on demand.
-- **Application Load Balancer (ALB):** Distributes incoming requests across healthy instances.
-- **Amazon VPC:** Provides an isolated cloud network with public and private subnets.
-- **Amazon RDS (PostgreSQL):** Stores application data in a managed database.
-- **Amazon ECR:** Stores Docker container images.
-- **AWS IAM:** Manages access permissions and roles.
-- **Security Groups:** Control inbound and outbound network traffic.
-- **Amazon CloudWatch:** Monitors logs, metrics, and alarms.
+## 5. AWS Cloud Architecture
 
-## ☁️ AWS Services Used
+The proposed application architecture uses the following AWS services:
 
 | AWS Service | Purpose |
 |---|---|
-| Amazon EC2 | Hosts the application containers |
-| EC2 Auto Scaling | Scales instances according to workload |
-| Application Load Balancer | Distributes traffic across instances |
-| Amazon VPC | Provides isolated networking infrastructure |
-| Amazon RDS (PostgreSQL) | Managed database service |
-| Amazon ECR | Stores Docker images |
-| AWS IAM | Manages access and permissions |
-| Security Groups | Network-level security |
-| Amazon CloudWatch | Monitoring, logs, metrics and alarms |
+| Amazon VPC | Provides an isolated cloud network |
+| Public and Private Subnets | Separates application access and backend resources |
+| Application Load Balancer | Distributes incoming application traffic |
+| Amazon EC2 | Hosts application containers |
+| EC2 Auto Scaling | Adjusts application instances based on demand |
+| Amazon RDS (PostgreSQL) | Provides managed relational database storage |
+| Amazon ECR | Stores Docker container images |
+| Amazon S3 | Stores generated financial reports and files |
+| AWS IAM | Manages identities, roles, and permissions |
+| Security Groups | Controls network traffic |
+| Amazon CloudWatch | Monitors logs, metrics, and alarms |
+| AWS Lambda | Supports event-driven background processing |
 
-## 🔄 System Workflow
+## 6. System Workflow
 
-1. Users access the application through the web interface.
-2. Requests are routed through the Application Load Balancer.
-3. The ALB forwards requests to healthy EC2 instances.
-4. EC2 instances run the application inside Docker containers.
-5. The application interacts with Amazon RDS PostgreSQL hosted in private subnets.
-6. EC2 Auto Scaling adjusts the number of instances based on workload.
-7. Amazon CloudWatch monitors application performance and resource usage.
+1. Users access the application through the React-based web interface.
+2. The frontend communicates with the Flask REST API.
+3. The backend authenticates users and processes financial transactions.
+4. Application data is stored in PostgreSQL.
+5. Monthly budgets and expense records are analyzed to identify overspending.
+6. Financial summaries and reports are generated for users.
+7. Docker containers package the application for deployment.
+8. AWS infrastructure hosts and manages the application.
+9. CloudWatch monitors application performance and resource utilization.
 
-## 🔐 Security & Reliability
+## 7. Project Structure
 
-- Private database deployment using Amazon RDS.
-- Security Groups for controlled network access.
-- IAM roles for AWS resource permissions.
-- Load balancing for traffic distribution.
-- Auto Scaling for workload management.
-- CloudWatch monitoring and alarms.
+```text
+Personal-Finance-Management/
+├── .github/
+│   └── workflows/
+├── backend/
+│   ├── app/
+│   │   ├── config/
+│   │   ├── models/
+│   │   ├── routes/
+│   │   └── services/
+│   └── tests/
+├── database/
+│   ├── migrations/
+│   └── seeds/
+├── docker/
+├── docs/
+├── frontend/
+│   ├── public/
+│   └── src/
+│       ├── assets/
+│       ├── components/
+│       ├── pages/
+│       └── services/
+├── scripts/
+├── terraform/
+│   ├── environments/
+│   └── modules/
+├── .gitignore
+├── README.md
+└── README-project-draft.md
+```
 
-## 🧪 Testing & Validation
+## 8. Security Considerations
 
-The deployment is intended to be validated through load testing to observe:
+- Passwords are stored using secure password hashing.
+- JWT-based authentication protects authorized API operations.
+- Environment variables are used for sensitive configuration.
+- AWS IAM follows the principle of least privilege.
+- Security Groups restrict unnecessary network access.
+- Database resources are intended to remain in private subnets.
+- Secrets and credentials must not be committed to GitHub.
 
-- Application responsiveness under varying workloads.
-- EC2 Auto Scaling behavior.
-- Load Balancer traffic distribution.
-- CPU utilization across instances.
-- CloudWatch monitoring dashboards and alarms.
+## 9. Project Team
 
-## 👥 Project Team
+| Team Member | Responsibility |
+|---|---|
+| Samshritha Ramisetty | Backend Development and Database |
+| Laxmi Sri Gundla | Frontend Development and Dashboard |
+| Teja Hasini Reddy | AWS Cloud Infrastructure and DevOps |
 
-**Team Number:** 3  
-**Section:** 4
+**Team:** 3  
+**Section:** 4  
+**Academic Year:** 2026–2027
 
-- Ramisetty Samshritha
-- Laxmi Sri Gundla
-- Teja Hasini Reddy
+## 10. Project Status
 
-## 🎓 Academic Information
+**Current Phase:** Initial Setup and Development
 
-**Course:** Cloud Infrastructure and Services (25CS2206E)  
-**Academic Year:** 2026–2027  
-**Institution:** KLH University  
-**Guide:** Dr. V. Sireesha
+The project repository and initial directory structure have been created. Backend, frontend, database integration, containerization, cloud infrastructure, testing, and deployment will be implemented progressively.
+
+## 11. Future Enhancements
+
+- Advanced financial analytics.
+- Automated recurring transaction management.
+- Personalized spending insights.
+- Improved notification and alert mechanisms.
+- Enhanced report generation.
+- Production-ready cloud deployment and CI/CD automation.
 
 ---
 
-> This project is developed as part of the Cloud Infrastructure and Services course to demonstrate cloud deployment, containerization, scalability, networking, database management, and monitoring using AWS.
+**Developed as part of the Cloud Infrastructure and Services (CIS) project.**
